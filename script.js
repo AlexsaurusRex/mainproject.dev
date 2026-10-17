@@ -47,16 +47,16 @@ for (let i = 0; i < count; i++) {
 }
 
 // Section order — must match DOM order
-const SECTION_KEYS = ['hero', 'about', 'skills', 'projects', 'contact', 'dog'];
+const SECTION_KEYS = ['hero', 'skills', 'projects', 'about', 'contact', 'dog'];
 
 // Camera positions for each section
 const CAMERA_POSITIONS = [
   { x: 0, y: 50,  z: 2200 },  // hero
-  { x: 25, y: -850  , z: 3500 },  // about
   { x: 80, y: -1775, z: 5000 },  // skills
   { x: 0, y: -1500,    z: 5300 },  // projects
+  { x: 25, y: -850  , z: 3500 },  // about
   { x: 0, y: 400,    z: 3000 },  // contact
-  { x: 0, y: -500,    z: 3000 }   // dog
+  { x: 0, y: -500,    z: 3000 } // dog
 ];
 
 

@@ -1189,7 +1189,7 @@ main {
 }
 
 .dog-info {
-  margin-top: calc(var(--penny-photo) * 0.49 - 1.25rem);   /* photo to text: about half the photo's height, room for the ring */
+  margin-top: calc(var(--penny-photo) * 0.25 - 1.25rem);   /* photo to text: about a quarter of the photo's height, just clears the ring (was 0.49) */
 }
 
 @media (max-width: 767px) {
