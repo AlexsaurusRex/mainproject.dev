@@ -124,23 +124,31 @@ section {
   text-shadow: 0 1px 12px rgba(0, 0, 0, 0.8);
 }
 
-/* "Alex Main, MBA" above the photo, styled like the Skills headings */
+/* "Alex Main, MBA": a small name tag in the top-left corner, beside the ☰
+   (like v2's nav name). The ☰ menu covers it while open. */
 .about-name {
+  position: absolute;
+  top: 1.45rem;                       /* lined up with the middle of the ☰ */
+  left: 5.25rem;                      /* just past the ☰ menu's black bar */
+  line-height: 1;
   font-family: var(--font-mono);
-  font-size: 0.8rem;
+  font-size: 0.75rem;
   font-weight: 500;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--color-accent);
-  margin-bottom: 1.5rem;              /* clear the ring of spheres around the photo */
+  color: var(--color-muted);
 }
 
-/* The big line under the photo; "Hi, I'm Alex." always on its own line */
+@media (max-width: 767px) {
+  .about-name {
+    top: 1.05rem;
+    left: 4.6rem;
+    font-size: 0.65rem;
+  }
+}
+
+/* Under the photo, in order of weight: "Hi, I'm Alex." > the tagline > the paragraph */
 .about-headline {
-  font-size: clamp(1.6rem, 3vw, 2.3rem);
-  font-weight: 600;
-  line-height: 1.2;
-  letter-spacing: 0.01em;
   color: var(--color-text);
   text-wrap: balance;
   margin-top: 1rem;                   /* clear the ring below the photo */
@@ -149,6 +157,18 @@ section {
 
 .about-hi {
   display: block;
+  font-size: clamp(2.4rem, 4.6vw, 3.5rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: 0.01em;
+}
+
+.about-tagline {
+  display: block;
+  margin-top: 0.5rem;
+  font-size: clamp(1.15rem, 1.9vw, 1.5rem);
+  font-weight: 500;
+  line-height: 1.35;
 }
 
 .about-headline .accent {
@@ -1140,7 +1160,6 @@ main {
   #hero .tagline    { translate: 0 0; }   /* line under your name */
 
   /* About */
-  .about-name       { translate: 0 -1.5rem; }   /* "Alex Main, MBA" (moves with the photo) */
   .about-photo      { translate: 0 -1.5rem; }
   .about-headline   { translate: 0 0rem; }   /* "Hi, I'm Alex." headline (moves with the text) */
   .about-body       { translate: 0 0rem; }   /* paragraph under the headline */
@@ -1218,7 +1237,6 @@ main {
   .hero-buttons         { translate: 0 -5rem; }   /* GUIDED TOUR + choose your own adventure / section menu */
 
   /* About */
-  .about-name           { translate: 0 -1rem; }   /* "Alex Main, MBA" (moves with the photo) */
   .about-photo          { translate: 0 -1rem; }
   .about-headline       { translate: 0 -1.5rem; }   /* "Hi, I'm Alex." headline (moves with the text) */
   .about-body           { translate: 0 -1.5rem; }   /* paragraph under the headline */
