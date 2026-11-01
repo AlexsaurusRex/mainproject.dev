@@ -25,11 +25,12 @@ document.querySelectorAll('.nav-btn').forEach(btn => {
   });
 });
 
-// Phones: Skills groups marked "collapse-on-phones" in index.html can be opened
-// and closed by tapping the heading. They start collapsed, unless also marked
-// "start-open". The sign on the right shows + when closed and − when open.
-if (isMobileWidth()) {
-  document.querySelectorAll('.skills-group.collapse-on-phones').forEach(group => {
+// Skills groups marked "collapsible" in index.html can be opened and closed by
+// clicking or tapping the heading (desktop and phones). They start collapsed,
+// unless also marked "start-open". The sign on the right shows + when closed
+// and − when open.
+{
+  document.querySelectorAll('.skills-group.collapsible').forEach(group => {
     const heading = group.querySelector('.skills-heading');
     const list = group.querySelector('.skills-items');
     const startOpen = group.classList.contains('start-open');

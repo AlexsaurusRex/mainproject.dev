@@ -1095,6 +1095,22 @@ main {
   overscroll-behavior: contain;
 }
 
+/* Desktop Skills: pinned near the top (like phones) so opening or closing a
+   group grows the list downward and the "Skills" title and its half moon
+   stay put. Taller lists scroll inside, above the continue button. */
+@media (min-width: 768px) {
+  #skills {
+    flex-direction: column;
+    justify-content: flex-start;
+    padding-top: 5.5rem;                /* room for the half moon above "Skills" */
+  }
+
+  .skills-content {
+    max-height: calc(100vh - 5.5rem - 5.5rem);   /* top space, continue button */
+    margin-bottom: 0;
+  }
+}
+
 /* Desktop: if the About text is taller than the screen, it scrolls inside
    its section (phones already do this) */
 @media (min-width: 768px) {
@@ -1245,44 +1261,49 @@ main {
   }
 }
 
-/* Phones: collapsible Skills groups (see nav.js). The whole heading is the
-   button; a small sign on the right shows + when closed and − when open. */
-@media (max-width: 767px) {
-  .collapse-on-phones .skills-heading {
-    position: relative;
-    padding-right: 1.75rem;           /* room for the + */
-    cursor: pointer;
-    -webkit-tap-highlight-color: transparent;
-    transition: margin-bottom 0.3s ease;
-  }
+/* Collapsible Skills groups, desktop and phones (see nav.js). The whole
+   heading is the button; a small sign on the right shows + when closed and
+   − when open. */
+.collapsible .skills-heading {
+  position: relative;
+  padding-right: 1.75rem;           /* room for the + */
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: margin-bottom 0.3s ease;
+}
 
-  .skills-toggle {
-    position: absolute;
-    right: 0.1rem;
-    top: -0.15rem;
-    font-size: 1.1rem;
-    font-weight: 400;
-    line-height: 1;
-    color: var(--color-accent);       /* + is teal while closed */
-    transition: color 0.3s ease;
-  }
+.skills-toggle {
+  position: absolute;
+  right: 0.1rem;
+  top: -0.15rem;
+  font-size: 1.1rem;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--color-accent);       /* + is teal while closed */
+  transition: color 0.3s ease;
+}
 
-  .collapse-on-phones:not(.collapsed) .skills-toggle {
-    color: var(--color-muted);        /* − is grey while open */
-  }
+.collapsible:not(.collapsed) .skills-toggle {
+  color: var(--color-muted);        /* − is grey while open */
+}
 
-  .collapse-on-phones .skills-items {
-    overflow: hidden;
-    transition: max-height 0.3s ease, opacity 0.3s ease;
-  }
+.collapsible .skills-items {
+  overflow: hidden;
+  transition: max-height 0.3s ease, opacity 0.3s ease;
+}
 
-  .collapse-on-phones.collapsed .skills-items {
-    max-height: 0;
-    opacity: 0;
-  }
+.collapsible.collapsed .skills-items {
+  max-height: 0;
+  opacity: 0;
+}
 
-  .collapse-on-phones.collapsed .skills-heading {
-    margin-bottom: 0;
+.collapsible.collapsed .skills-heading {
+  margin-bottom: 0;
+}
+
+@media (hover: hover) {
+  .collapsible .skills-heading:hover .skills-toggle {
+    color: var(--color-text);
   }
 }
 
