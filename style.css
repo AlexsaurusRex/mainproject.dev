@@ -334,10 +334,10 @@ section {
 
 .project-cards {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.5rem;
+  grid-template-columns: 1fr;       /* stacked, one on top of the other */
+  gap: 1rem;
   width: 100%;
-  max-width: 860px;
+  max-width: 620px;
   margin-bottom: 1.5rem;            /* clear the continue button */
 }
 
@@ -403,8 +403,8 @@ section {
 /* Phones: cards stack */
 @media (max-width: 767px) {
   #projects .projects-content {
-    gap: 1.25rem;
-    padding-top: 1rem;
+    gap: 1.75rem;
+    padding-top: clamp(2.5rem, 9svh, 5rem);   /* title and cards sit lower on the screen */
   }
 
   .project-cards {
