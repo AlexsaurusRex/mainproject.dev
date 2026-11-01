@@ -47,7 +47,7 @@ for (let i = 0; i < count; i++) {
 }
 
 // Section order — must match DOM order
-const SECTION_KEYS = ['hero', 'skills', 'projects', 'about', 'contact', 'dog'];
+const SECTION_KEYS = ['hero', 'skills', 'projects', 'about', 'contact'];
 
 // Camera positions for each section
 const CAMERA_POSITIONS = [
@@ -55,8 +55,7 @@ const CAMERA_POSITIONS = [
   { x: 80, y: -1775, z: 5000 },  // skills
   { x: 0, y: -1500,    z: 5300 },  // projects
   { x: 25, y: -850  , z: 3500 },  // about
-  { x: 0, y: 400,    z: 3000 },  // contact
-  { x: 0, y: -500,    z: 3000 } // dog
+  { x: 0, y: 400,    z: 3000 }  // contact
 ];
 
 
@@ -145,8 +144,7 @@ const FORMATION_OFFSETS = {
   about:    { x: 0, y: 0, z: 0, scale: .8 },
   skills:   { x: 0, y: 0, z: 0, scale: 1 },   // anchored to the "Skills" title below (was x: 50, y: -50)
   projects: { x: 0, y: 0, z: 0, scale: 1 },
-  contact:  { x: 0, y: 0, z: 0, scale: 1 },
-  dog:      { x: 0, y: 0, z: 0, scale: .8 }
+  contact:  { x: 0, y: 0, z: 0, scale: 1 }
 };
 
 // ---- Anchor formations to things on the page ----
@@ -165,8 +163,7 @@ const FORMATION_ANCHORS = {
   about:    { element: '#about .about-photo', ring: 1.05 },
   skills:   { element: '#skills .skills-content > span', ring: 2.85, shiftX: 0.16, shiftY: 0.43, halfMoon: true },
   projects: { between: ['#projects .project-title', '#projects .project-sub'], fill: 0.7 },
-  contact:  { between: ['#contact .contact-links', '#contact .nav-btn'], fill: 0.57 },
-  dog:      { element: '#dog .dog-photo', ring: 1.12 }
+  contact:  { between: ['#contact .contact-links', '#contact .menu-btn'], fill: 0.57 }
 };
 const TORUS_RING_RADIUS = 400;   // middle of the ring in the torus shape (formationsv2.js)
 // Where a shape actually lands on screen (top, bottom, center) while its section is showing

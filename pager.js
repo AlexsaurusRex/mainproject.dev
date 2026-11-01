@@ -67,7 +67,7 @@ window.addEventListener('resize', () => {
   if (!pageAnim) jumpTo(pageSection);
 });
 
-// Opened with a section in the link (e.g. mainproject.dev/#dog): start there
+// Opened with a section in the link (e.g. mainproject.dev/#about): start there
 window.addEventListener('load', () => {
   const id = location.hash.slice(1);
   if (id && document.getElementById(id)?.parentElement === pageTrack) jumpTo(id);

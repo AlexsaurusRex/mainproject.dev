@@ -471,75 +471,6 @@ section {
   opacity: 0.7;
 }
 
-/* Dog Section */
-#dog {
-  flex-direction: column;
-  gap: 1.5rem;
-  justify-content: flex-start;      /* start near the top instead of centered */
-  padding-top: 7rem;                /* clear the ☰ menu, with some breathing room */
-  padding-bottom: 8rem;             /* stop the text just above the ☰ button */
-}
-
-.dog-card {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1.25rem;
-  max-width: 320px;
-  width: 100%;
-  flex: 1;                          /* fill the section so the text can sit at the bottom */
-}
-
-.dog-photo {
-  width: 100%;
-  max-width: 260px;
-  aspect-ratio: 1 / 1;              /* square box → circle */
-  object-fit: cover;
-  object-position: top;             /* keep her face and ears, drop the blanket */
-  /* soft circular fade, same style as the About photo.
-     Raise "black 82%" for a crisper circle, lower it for a softer fade. */
-  --penny-fade: radial-gradient(circle closest-side, black 82%, transparent 100%);
-  mask-image: var(--penny-fade);
-  -webkit-mask-image: var(--penny-fade);
-}
-
-.dog-info {
-  text-align: center;
-  margin-top: auto;                 /* push the text down to sit on the ☰ button */
-}
-
-/* Phones: the ☰ button sits higher, so stop the text higher too */
-@media (max-width: 767px) {
-  #dog {
-    padding-bottom: 10rem;             /* was 12rem; follows the ☰ button down */
-  }
-}
-
-.dog-name {
-  font-size: 2rem;
-  font-weight: 600;
-  color: var(--color-text);
-  letter-spacing: 2px;
-  margin-bottom: 0.2rem;
-}
-
-.dog-title {
-  font-family: var(--font-mono);
-  font-size: 1rem;
-  color: var(--color-accent);
-  letter-spacing: 0.1em;
-  margin-bottom: 0.85rem;
-}
-
-.dog-desc {
-  font-family: 'IBM Plex Sans', var(--font-main);
-  font-size: 1rem;
-  color: #b9c2c0;
-  line-height: 1.75;
-  max-width: 300px;
-  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.8);
-}
-
 /* Nav Button */
 .nav-btn {
   position: absolute;
@@ -897,24 +828,6 @@ section {
     margin-top: 0;
   }
 
-  /* Penny: smaller photo so her text clears the ☰ button */
-  #dog {
-    padding-top: 4.5rem;
-  }
-
-  .dog-photo {
-    max-width: 180px;
-  }
-
-  .dog-name {
-    font-size: 1.6rem;
-  }
-
-  .dog-desc {
-    font-size: 0.9rem;
-    line-height: 1.6;
-  }
-
   /* Projects: drop the desktop nudge that pushes the description onto the gallery */
   .project-sub {
     transform: none;
@@ -1019,10 +932,6 @@ main {
   /* Contact */
   .contact-info     { translate: 0 -2.5rem; }   /* name + location */
   .contact-links    { translate: 0 -2.5rem; }   /* "Contact" label + links */
-
-  /* Penny */
-  .dog-photo        { translate: 0 0; }   /* was 0 4rem; Penny now lays out evenly on every phone (see bottom of file) */
-  .dog-info         { translate: 0 0; }   /* name, O.A.P.C, description (was 0 -5rem) */
 }
 
 /* About/Skills "continue" is greyed out until the text is scrolled to the end
@@ -1104,10 +1013,8 @@ main {
   .contact-links        { translate: 0 -3rem; }   /* "Contact" label + links */
   #contact .nav-btn     { translate: 0 -3rem; }   /* continue */
 
-  /* Penny */
-  .dog-photo            { translate: 0 0; }
-  .dog-info             { translate: 0 0; }   /* name, O.A.P.C, description */
-  .menu-btn             { translate: 0 0; }   /* ☰ button at the bottom */
+  /* ☰ button at the bottom of Contact (in line with its card) */
+  .menu-btn             { translate: 0 -3rem; }
 }
 
 /* Desktop home buttons: same pairing as phones. GUIDED TOUR is the main,
@@ -1168,42 +1075,11 @@ main {
   }
 }
 
-/* ---------- Penny: consistent layout on every screen ----------
-   Photo and text stay together as one block with fixed spacing (room for
-   the ring of spheres around her photo), centered in the space above the ☰
-   button. The photo is 260px on desktop / 180px on phones, and only shrinks
-   on screens too short to fit photo, ring and text. */
-#dog {
-  justify-content: center;
-  padding-top: 4rem;                  /* clear the ☰ menu at the top */
-  padding-bottom: 8rem;               /* ☰ button (3.5rem from bottom, 2.5rem tall) + 2rem gap */
-  --penny-photo: min(260px, calc((100vh - 392px) / 1.7));
-}
-
-.dog-card {
-  flex: 0 0 auto;                     /* just as tall as the photo + text */
-}
-
-.dog-photo {
-  max-width: var(--penny-photo);
-}
-
-.dog-info {
-  margin-top: calc(var(--penny-photo) * 0.25 - 1.25rem);   /* photo to text: about a quarter of the photo's height, just clears the ring (was 0.49) */
-}
-
+/* Phones: ☰ button at the bottom of Contact, same height as the continue buttons */
 @media (max-width: 767px) {
-  #dog {
-    padding-top: 3.5rem;
-    /* ☰ button (2.5rem from the visible bottom, 2.5rem tall) + 1.5rem gap;
-       the (100vh - 100svh) part covers Safari's toolbar */
-    padding-bottom: calc(100vh - 100svh + 6.5rem);
-    --penny-photo: min(180px, calc((100svh - 350px) / 1.7));
-  }
-
   .menu-btn {
     bottom: auto;
-    top: calc(100svh - 2.5rem);       /* same height as the Projects/Contact continue buttons */
+    top: calc(100svh - 2.5rem);
     transform: translate(-50%, -100%);
   }
 }

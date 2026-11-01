@@ -1,6 +1,6 @@
 // Mobile version
 
-// Phones only: Contact uses the torus (same shape as About/Skills/Penny).
+// Phones only: Contact uses the torus (same shape as About/Skills).
 // Desktop keeps its own Contact shape. Adjust size/position in FORMATION_OFFSETS below.
 FORMATIONS.contact = FORMATIONS.about;
 
@@ -52,7 +52,7 @@ for (let i = 0; i < count; i++) {
 }
 
 // Section order — must match DOM order
-const SECTION_KEYS = ['hero', 'skills', 'projects', 'about', 'contact', 'dog'];
+const SECTION_KEYS = ['hero', 'skills', 'projects', 'about', 'contact'];
 
 // Camera positions for each section
 const CAMERA_POSITIONS = [
@@ -60,8 +60,7 @@ const CAMERA_POSITIONS = [
   { x: 0, y: -625, z: 3000 },  // skills
   { x: 0, y: 0,    z: 3500 },  // projects
   { x: 0, y: -1250, z: 5000 },  // about
-  { x: 0, y: 0,    z: 1100 },  // contact
-  { x: 0, y: 0,    z: 3000 } // dog
+  { x: 0, y: 0,    z: 1100 }  // contact
 ];
 
 
@@ -153,8 +152,7 @@ const FORMATION_OFFSETS = {
   about:    { x: 0, y: 0, z: 0, scale: 1 },   // anchored to your photo below (was y: 250, scale: .9)
   skills:   { x: -25, y: 0, z: 0, scale: .7 },   // anchored to the "Skills" title below (was x: 750, y: 700, z: -1000, scale: .5)
   projects: { x: 0, y: 0, z: 0, scale: 1 },   // anchored between the title and description below (was y: 970, scale: .25)
-  contact:  { x: 0, y: 0, z: -1500, scale: 1 },   // anchored between the card and continue below (was y: -400, scale: .7; z kept, it sets how big the spheres look)
-  dog:      { x: 0, y: 0, z: 0, scale: .8 }   // anchored to her photo below (was y: 500, scale: .75)
+  contact:  { x: 0, y: 0, z: -1500, scale: 1 }   // anchored between the card and the ☰ button below (was y: -400, scale: .7; z kept, it sets how big the spheres look)
 };
 
 // ---- Anchor formations to things on the page ----
@@ -173,8 +171,7 @@ const FORMATION_ANCHORS = {
   about:    { element: '#about .about-photo', ring: 1.05 },
   skills:   { element: '#skills .skills-content > span', ring: 2.85, shiftX: 0.16, shiftY: -0.48, halfMoon: true },   // shiftY: arc sits 32px higher than on desktop, so the text can sit lower beneath it
   projects: { between: ['#projects .project-title', '#projects .project-sub'], fill: 0.7 },
-  contact:  { between: ['#contact .contact-links', '#contact .nav-btn'], fill: 0.62 },
-  dog:      { element: '#dog .dog-photo', ring: 1.12 }
+  contact:  { between: ['#contact .contact-links', '#contact .menu-btn'], fill: 0.62 }
 };
 const TORUS_RING_RADIUS = 400;   // middle of the ring in the torus shape (formationsv2.js)
 // Where a shape actually lands on screen (top, bottom, center) while its section is showing
