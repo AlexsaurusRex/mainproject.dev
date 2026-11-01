@@ -295,10 +295,12 @@ section {
   transform: translateY(40px);
 }
 
-/* Project cards: title at the top, cards at the bottom, the 3D shape in the
-   space between them (FORMATION_ANCHORS in script.js / mobile.js) */
+/* Project cards: title and cards centered together as one group, the 3D
+   shape in the space between them (FORMATION_ANCHORS in script.js / mobile.js).
+   Raise the gap for a bigger shape and more spread, lower it to tighten. */
 #projects .projects-content {
-  justify-content: space-between;
+  justify-content: center;
+  gap: clamp(8rem, 27vh, 15rem);
 }
 
 .project-cards {
@@ -378,6 +380,10 @@ section {
 
 /* Phones: cards stack, text only (the diagram is too small to read here) */
 @media (max-width: 767px) {
+  #projects .projects-content {
+    gap: clamp(7rem, 26svh, 13rem);
+  }
+
   .project-cards {
     grid-template-columns: 1fr;
     gap: 0.75rem;

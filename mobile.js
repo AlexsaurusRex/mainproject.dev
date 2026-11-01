@@ -170,7 +170,7 @@ const FORMATION_OFFSETS = {
 const FORMATION_ANCHORS = {
   about:    { element: '#about .about-photo', ring: 1.05 },
   skills:   { element: '#skills .skills-content > span', ring: 2.85, shiftX: 0.16, shiftY: -0.48, halfMoon: true },   // shiftY: arc sits 32px higher than on desktop, so the text can sit lower beneath it
-  projects: { between: ['#projects .project-title', '#projects .project-cards'], fill: 0.7 },
+  projects: { between: ['#projects .project-title', '#projects .project-cards'], fill: 0.62 },
   contact:  { between: ['#contact .contact-links', '#contact .menu-btn'], fill: 0.62 }
 };
 const TORUS_RING_RADIUS = 400;   // middle of the ring in the torus shape (formationsv2.js)
