@@ -80,9 +80,9 @@
       <button id="nav-toggle">☰</button>
       <div id="nav-links">
         <a href="#hero">// home</a>
+        <a href="#about">// about</a>
         <a href="#skills">// skills</a>
         <a href="#projects">// projects</a>
-        <a href="#about">// about</a>
         <a href="#contact">// contact</a>
       </div>
     </nav>
@@ -93,18 +93,29 @@
           <h1>Alex Main</h1>
           <p class="tagline">Welcome. Choose your experience.</p>
           <div class="hero-buttons">
-            <a href="#skills" class="nav-btn">guided tour</a>
+            <a href="#about" class="nav-btn">guided tour</a>
             <!-- Opens the ☰ menu so visitors can pick a section themselves (see nav.js) -->
             <button type="button" id="self-guided-btn" class="self-guided-btn">choose your own<br>adventure</button>
             <!-- Phones: replaces the button above when tapped (see nav.js) -->
             <div id="hero-menu" class="hero-menu" role="navigation" aria-label="Sections" hidden>
+              <a href="#about">// about</a>
               <a href="#skills">// skills</a>
               <a href="#projects">// projects</a>
-              <a href="#about">// about</a>
               <a href="#contact">// contact</a>
             </div>
           </div>
         </div>
+      </section>
+
+      <section id="about">
+        <div class="about-content">
+          <img src="Me2.jpg" alt="Alex Main, engineer in Marin County, CA" class="about-photo" />
+          <!-- <span>About</span> -->
+          <p class="about-body">I spent twelve years as a corporate lobbyist and earned an MBA along the way, watching technology reshape the world from the policy side. Its pace convinced me not to watch from the sidelines anymore, and I left to study software engineering full time and build real things.</p>
+          <p class="about-body">Since January 2026, I’ve focused on fundamentals and first principles: from bare metal to the cloud. I'm AI native to accelerate, not replace, my understanding. Now I’m going deep into agents, harnesses, and orchestration.</p>
+          <p class="about-body">After a career spent working with people, they're still at the center of how I think about building. This site documents my journey. I live in Marin County, just north of San Francisco.</p>
+        </div>
+        <a href="#skills" class="nav-btn">continue</a>
       </section>
 
       <section id="skills">
@@ -179,17 +190,6 @@
             <div class="gallery-thumbs"></div>
           </div>
           END DISABLED -->
-        </div>
-        <a href="#about" class="nav-btn">continue</a>
-      </section>
-
-      <section id="about">
-        <div class="about-content">
-          <img src="Me2.jpg" alt="Alex Main, engineer in Marin County, CA" class="about-photo" />
-          <!-- <span>About</span> -->
-          <p class="about-body">I spent twelve years as a corporate lobbyist and earned an MBA along the way, watching technology reshape the world from the policy side. Its pace convinced me not to watch from the sidelines anymore, and I left to study software engineering full time and build real things.</p>
-          <p class="about-body">Since January 2026, I’ve focused on fundamentals and first principles: from bare metal to the cloud. I'm AI native to accelerate, not replace, my understanding. Now I’m going deep into agents, harnesses, and orchestration.</p>
-          <p class="about-body">After a career spent working with people, they're still at the center of how I think about building. This site documents my journey. I live in Marin County, just north of San Francisco.</p>
         </div>
         <a href="#contact" class="nav-btn">continue</a>
       </section>
