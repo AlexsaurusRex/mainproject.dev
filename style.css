@@ -367,13 +367,6 @@ section {
   outline-offset: 2px;
 }
 
-.project-thumb {
-  display: block;
-  width: 100%;
-  height: auto;                     /* a crop of the infographic's phase 1 diagram */
-  border-bottom: 1px solid #2a2a2a;
-}
-
 .project-card-text {
   display: flex;
   flex-direction: column;
@@ -407,7 +400,7 @@ section {
   color: var(--color-accent);
 }
 
-/* Phones: cards stack, text only (the diagram is too small to read here) */
+/* Phones: cards stack */
 @media (max-width: 767px) {
   #projects .projects-content {
     gap: 1.25rem;
@@ -422,10 +415,6 @@ section {
 
   .project-card {
     border-radius: 12px;
-  }
-
-  .project-thumb {
-    display: none;
   }
 
   .project-card-text {
