@@ -124,29 +124,6 @@ section {
   text-shadow: 0 1px 12px rgba(0, 0, 0, 0.8);
 }
 
-/* "Alex Main, MBA": a small grey tag above the photo, off to the left in
-   line with the paragraph below */
-.about-name {
-  align-self: center;
-  width: 100%;
-  max-width: 600px;                   /* same width as the paragraph */
-  text-align: left;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 500;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--color-muted);
-  margin-bottom: 0.75rem;             /* clear the ring of spheres around the photo */
-}
-
-@media (max-width: 767px) {
-  .about-name {
-    font-size: 0.65rem;
-    margin-bottom: 0.5rem;
-  }
-}
-
 /* Under the photo, in order of weight: "Hi, I'm Alex." > the tagline > the paragraph */
 .about-headline {
   color: var(--color-text);
@@ -1160,7 +1137,6 @@ main {
   #hero .tagline    { translate: 0 0; }   /* line under your name */
 
   /* About */
-  .about-name       { translate: 0 -1.5rem; }   /* "Alex Main, MBA" (moves with the photo) */
   .about-photo      { translate: 0 -1.5rem; }
   .about-headline   { translate: 0 0rem; }   /* "Hi, I'm Alex." headline (moves with the text) */
   .about-body       { translate: 0 0rem; }   /* paragraph under the headline */
@@ -1238,7 +1214,6 @@ main {
   .hero-buttons         { translate: 0 -5rem; }   /* GUIDED TOUR + choose your own adventure / section menu */
 
   /* About */
-  .about-name           { translate: 0 -1rem; }   /* "Alex Main, MBA" (moves with the photo) */
   .about-photo          { translate: 0 -1rem; }
   .about-headline       { translate: 0 -1.5rem; }   /* "Hi, I'm Alex." headline (moves with the text) */
   .about-body           { translate: 0 -1.5rem; }   /* paragraph under the headline */
