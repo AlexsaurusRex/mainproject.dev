@@ -119,10 +119,31 @@
       <section id="projects">
         <div class="projects-content">
           <div class="project-header">
-            <h2 class="project-title">Projects: Coming Soon</h2>
+            <h2 class="project-title">Projects</h2>
             <!-- DISABLED: project content hidden for now
             <p class="project-sub">Designed and built from scratch, featuring IMU sensor fusion, real-time PID control, custom PCB hardware, and closed-loop motor control. Classic control platform for eventual RL/simulation.</p>
             END DISABLED -->
+          </div>
+          <!-- One card per project; each opens its full infographic in a viewer (see projects.js) -->
+          <div class="project-cards">
+            <button type="button" class="project-card" data-viewer="viewer-honeypot">
+              <img src="projects/infographics/agent-honeypot-thumb.webp" alt="" class="project-thumb" width="960" height="415" loading="lazy" />
+              <span class="project-card-text">
+                <span class="project-card-tag">// homelab security</span>
+                <span class="project-card-title">The Agent Honeypot</span>
+                <span class="project-card-sub">A $6 trap that tells AI agents apart from bots and humans.</span>
+                <span class="project-card-cta">view infographic →</span>
+              </span>
+            </button>
+            <button type="button" class="project-card" data-viewer="viewer-hackbot">
+              <img src="projects/infographics/local-agentic-hackbot-thumb.webp" alt="" class="project-thumb" width="960" height="415" loading="lazy" />
+              <span class="project-card-text">
+                <span class="project-card-tag">// homelab AI security</span>
+                <span class="project-card-title">Local Agentic Hackbot</span>
+                <span class="project-card-sub">An AI agent that hunts web vulnerabilities on my own GPU.</span>
+                <span class="project-card-cta">view infographic →</span>
+              </span>
+            </button>
           </div>
           <!-- DISABLED: project gallery hidden for now (Swipe gallery: add or remove img tags freely; the previews update automatically)
           <div class="gallery">
@@ -219,6 +240,19 @@
     </section>
     </main>
 
+    <!-- Full-size project infographics, opened from the Projects cards (see projects.js).
+         They sit outside <main> so they cover the whole screen. -->
+    <dialog id="viewer-honeypot" class="infographic-viewer" aria-label="The Agent Honeypot infographic">
+      <button type="button" class="viewer-close" aria-label="Close infographic">✕</button>
+      <img src="projects/infographics/agent-honeypot.webp" class="viewer-img" width="1200" height="2571" loading="lazy"
+        alt="Infographic: The Agent Honeypot, a featured homelab security project. A trap for AI agents built on a $6-a-month VPS running Cowrie, a fake SSH and Telnet shell. Its output contains a canary prompt: scripts and humans ignore it, but an LLM agent obeys it, which flags the session as a likely AI agent. Before any agents arrived it caught a Mirai-style botnet cycling through default router passwords. Phase 2 adds a fake PHP web trap for crawlers and browsing agents, and Claude reads each session log to label it as a scanner, botnet, human or likely AI agent." />
+    </dialog>
+    <dialog id="viewer-hackbot" class="infographic-viewer" aria-label="Local Agentic Hackbot infographic">
+      <button type="button" class="viewer-close" aria-label="Close infographic">✕</button>
+      <img src="projects/infographics/local-agentic-hackbot.webp" class="viewer-img" width="1200" height="2993" loading="lazy"
+        alt="Infographic: Local Agentic Hackbot, a featured homelab AI security project. An AI agent that hunts web vulnerabilities on its own, running fully locally on an RTX 5070 Ti in Docker with Ollama and llama3.1 8B. A LangChain ReAct agent with three tools, fetch_page, http_request and read_file, attacks OWASP Juice Shop, thinking, acting and observing for up to eight steps. It hunts for SQL injection, reflected XSS, IDOR and broken authentication, and every finding is checked by hand and scored as caught, missed or hallucinated. Phase 3 attacks the hackbot itself with a poisoned page to demonstrate indirect prompt injection, then locks it down with a URL allowlist, tool-call logging and least-privilege tools." />
+    </dialog>
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
 <script src="formationsv2.js"></script>
 <script src="pager.js"></script>
@@ -230,6 +264,7 @@
 </script>
 <script src="gallery.js"></script>
 <script src="nav.js"></script>
+<script src="projects.js"></script>
 <!-- <script src="formation-generator.js"></script> -->
 
   </body>

@@ -162,7 +162,7 @@ const FORMATION_OFFSETS = {
 const FORMATION_ANCHORS = {
   about:    { element: '#about .about-photo', ring: 1.05 },
   skills:   { element: '#skills .skills-content > span', ring: 2.85, shiftX: 0.16, shiftY: 0.43, halfMoon: true },
-  projects: { between: ['#projects .project-title', '#projects .project-sub'], fill: 0.7 },
+  projects: { between: ['#projects .project-title', '#projects .project-cards'], fill: 0.7 },
   contact:  { between: ['#contact .contact-links', '#contact .menu-btn'], fill: 0.57 }
 };
 const TORUS_RING_RADIUS = 400;   // middle of the ring in the torus shape (formationsv2.js)
