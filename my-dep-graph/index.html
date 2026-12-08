@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WildePod, mapped | Alex Main</title>
+  <meta name="description" content="How WildePod, Felidae Conservation Fund's camera-trap platform, fits together: a system map and the life of one image." />
+  <!-- Unlisted page: shared by link only. Not linked from the home page or the sitemap. -->
+  <meta name="robots" content="noindex, nofollow" />
+
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="../favicon-32.png" type="image/png" sizes="32x32" />
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+  <meta name="theme-color" content="#0a0a0a" />
+
+  <!-- Link previews (texts, Slack) -->
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Alex Main" />
+  <meta property="og:title" content="WildePod, mapped" />
+  <meta property="og:description" content="A system map of Felidae Conservation Fund's camera-trap platform, and the life of one image from trail camera to research data." />
+  <meta name="twitter:card" content="summary" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Roboto+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* Same palette and fonts as the main site (style.css) */
+    :root {
+      --bg: #0a0a0a;
+      --text: #e8e8e8;
+      --body: #b9c2c0;
+      --muted: #888;
+      --line: #2a2a2a;
+      --card: rgba(20, 20, 20, 0.92);
+      --accent: #4dd0b1;
+      --ml: #d0b14d;
+      --font-main: 'Poppins', sans-serif;
+      --font-mono: 'Roboto Mono', monospace;
+      --font-body: 'IBM Plex Sans', 'Poppins', sans-serif;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; min-width: 0; }
+    html { -webkit-text-size-adjust: 100%; }
+    body { background: var(--bg); color: var(--text); font-family: var(--font-body); line-height: 1.55; overflow-x: clip; }
+    a { color: var(--accent); }
+    button { font: inherit; color: inherit; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
+
+    /* Text lines up with the graph's band names: 18px from the left on wide screens, 16px on phones */
+    .wrap { padding: 0 16px; }
+    @media (min-width: 861px) { .wrap { padding: 0 18px; } }
+  </style>
+</head>
+<body>
+
+  <style>
+    header.wrap { padding-top: clamp(20px, 3.5vw, 40px); padding-bottom: 18px; }
+    /* Same look as the main site's .nav-btn buttons */
+    .home { display: inline-flex; align-items: center; gap: 0.6rem; min-height: 44px; padding: 0.55rem 1.15rem; font-family: var(--font-mono); font-size: 0.82rem; letter-spacing: 0.08em; color: var(--text); text-decoration: none; border: 1px solid var(--muted); transition: color 0.2s, border-color 0.2s; }
+    .home span { color: var(--accent); font-size: 1rem; line-height: 1; }
+    .home:hover, .home:focus-visible { color: var(--accent); border-color: var(--accent); outline: none; }
+    h1 { font-family: var(--font-main); font-weight: 600; font-size: clamp(1.7rem, 4.2vw, 2.7rem); line-height: 1.12; margin-top: 24px; text-wrap: balance; }
+    .lede { margin-top: 12px; max-width: 62ch; font-size: clamp(1rem, 1.6vw, 1.08rem); color: var(--body); }
+    .src { margin-top: 8px; font-size: 0.86rem; color: var(--muted); }
+
+    .controls.wrap { padding-bottom: 18px; }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
+    .tabs { display: inline-flex; gap: 4px; padding: 4px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
+    .tabs button { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; padding: 9px 16px; min-height: 48px; border: 0; border-radius: 10px; background: none; cursor: pointer; text-align: left; }
+    .tabs b { font-family: var(--font-main); font-weight: 600; font-size: 0.95rem; }
+    .tabs small { font-family: var(--font-mono); font-size: 0.7rem; color: var(--muted); letter-spacing: 0.02em; }
+    .tabs button[aria-selected="true"] { background: var(--accent); color: #0a0a0a; }
+    .tabs button[aria-selected="true"] small { color: #0a0a0a; opacity: 0.7; }
+    .tabs button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .hint { font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted); }
+    @media (max-width: 520px) { .tabs { display: flex; width: 100%; } .tabs button { flex: 1; } }
+  </style>
+  <header class="wrap">
+    <a class="home" href="/"><span aria-hidden="true">&larr;</span> back to mainproject.dev</a>
+    <h1 id="title">WildePod, as a runtime dependency graph</h1>
+    <p class="lede" id="lede">Each band is one layer of the system, from people at the top down to storage and ops. Arrows point from the thing that acts to the thing it depends on or feeds.</p>
+    <p class="src">Inferred from the 2022 build write-up and the 2026 volunteer listing.</p>
+  </header>
+  <div class="wrap controls">
+    <div class="tabs" role="tablist" aria-label="Choose a view">
+      <button role="tab" data-view="main" aria-selected="true"><b>System map</b><small>what connects to what</small></button>
+      <button role="tab" data-view="flow" aria-selected="false"><b>Image lifecycle</b><small>one photo, start to finish</small></button>
+    </div>
+    <span class="hint">// tap a node for details</span>
+  </div>
+
+  <style>
+    .main { display: grid; grid-template-columns: minmax(0, 1fr) 340px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .stage { position: relative; background: #0d0d0d; }
+    #g { display: block; width: 100%; user-select: none; -webkit-tap-highlight-color: transparent; }
+    #g .band-a { fill: #0d0d0d; } #g .band-b { fill: #111; }
+    #g .lname { font: 500 11px var(--font-mono); fill: var(--muted); letter-spacing: 0.03em; }
+    #g .n { cursor: pointer; }
+    #g .n rect { fill: #161616; stroke: #333; stroke-width: 1.2; transition: stroke 0.15s; }
+    #g .n text { font-family: var(--font-body); font-weight: 500; fill: var(--text); pointer-events: none; }
+    #g .n.ml rect { stroke: var(--ml); }
+    #g .n.nb rect { stroke: var(--accent); stroke-opacity: 0.6; }
+    #g .n.on rect { stroke: var(--accent); stroke-width: 2.4; fill: #10201c; }
+    #g .n.dim { opacity: 0.35; }
+    #g .n:focus { outline: none; } #g .n:focus-visible rect { stroke: var(--accent); stroke-width: 2.4; }
+    #g .e path { fill: none; stroke: #3a3a3a; stroke-width: 1.3; transition: stroke 0.15s; }
+    #g .e.hi path { stroke: var(--accent); stroke-width: 2; }
+    #g .e.dim { opacity: 0.25; }
+
+    aside { padding: 22px 22px 28px; border-left: 1px solid var(--line); background: #0b0b0b; }
+    aside .empty { font-family: var(--font-mono); font-size: 0.8rem; color: var(--muted); }
+    aside h2 { font-family: var(--font-main); font-weight: 600; font-size: 1.3rem; line-height: 1.2; padding-right: 36px; }
+    aside .kind { display: inline-block; margin-top: 8px; font-family: var(--font-mono); font-size: 0.7rem; color: var(--ml); border: 1px solid var(--ml); border-radius: 999px; padding: 1px 9px; }
+    aside p.desc { margin-top: 10px; color: var(--body); font-size: 0.98rem; }
+    aside h3 { margin-top: 20px; font-family: var(--font-mono); font-weight: 500; font-size: 0.72rem; color: var(--muted); letter-spacing: 0.04em; }
+    aside ul { list-style: none; margin-top: 6px; }
+    aside li button { display: block; width: 100%; text-align: left; padding: 7px 0; min-height: 40px; border: 0; background: none; cursor: pointer; color: var(--accent); font-weight: 500; font-size: 0.95rem; }
+    aside li button:hover, aside li button:focus-visible { text-decoration: underline; text-underline-offset: 3px; outline: none; }
+    aside .none { margin-top: 6px; color: var(--muted); font-size: 0.9rem; }
+    .close { display: none; position: absolute; top: 10px; right: 10px; width: 40px; height: 40px; border: 1px solid var(--line); border-radius: 10px; background: #151515; cursor: pointer; font-size: 1rem; }
+
+    /* Phones and narrow windows: details slide up as a sheet over the bottom of the screen */
+    @media (max-width: 860px) {
+      .main { grid-template-columns: 1fr; }
+      aside { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; max-height: 52vh; overflow-y: auto; border-left: 0; border-top: 1px solid var(--accent); border-radius: 16px 16px 0 0; background: #0e0e0e; box-shadow: 0 -12px 30px rgba(0,0,0,0.6); padding: 18px 18px calc(22px + env(safe-area-inset-bottom)); transform: translateY(105%); visibility: hidden; transition: transform 0.22s ease-out, visibility 0s linear 0.22s; }
+      aside.open { transform: none; visibility: visible; transition: transform 0.22s ease-out, visibility 0s; }
+      .close { display: block; }
+      body.sheet-open .stage { padding-bottom: 52vh; }
+    }
+  </style>
+  <div class="main">
+    <div class="stage" id="stage"><svg id="g" role="img" aria-label="Dependency graph of the WildePod camera-trap platform"></svg></div>
+    <aside id="side" aria-live="polite"></aside>
+  </div>
+
+  <style>
+    footer.wrap { padding-top: 22px; padding-bottom: 48px; }
+    footer { font-size: 0.85rem; color: var(--muted); }
+    footer p + p { margin-top: 8px; }
+    footer a { color: var(--body); text-underline-offset: 3px; }
+  </style>
+  <footer class="wrap">
+    <p>Sources:
+      <a href="https://towardsdatascience.com/building-a-simple-ai-powered-human-in-the-loop-system-to-manage-wildlife-camera-trap-images-caec966d7b59/">Abhay Kashyap, &ldquo;Building a simple AI-powered, human-in-the-loop system to manage wildlife camera trap images&rdquo; (2022)</a>;
+      <a href="https://www.idealist.org/en/volunteer-opportunity/0602513b167e415390d2dd83527f4484-software-engineer-python-django-felidae-conservation-fund-mill-valley">Felidae Conservation Fund volunteer listing (2026)</a>;
+      <a href="https://felidaefund.org/projects/community/wilde-pod">Felidae&rsquo;s Wilde Pod project page</a>.</p>
+    <p>An outside reading of public sources, not official documentation. Where the sources are silent, the map shows my best inference.</p>
+  </footer>
+
+<script>
+{
+  // ---- Data ---------------------------------------------------------------
+  // Node: id, label, band, ML model?, description. Edge: [from, to].
+  // fix: optional horizontal positions (fraction of the row) used on wide screens.
+  const VIEWS = {
+    main: {
+      title: 'WildePod, as a runtime dependency graph',
+      lede: 'Each band is one layer of the system, from people at the top down to storage and ops. Arrows point from the thing that acts to the thing it depends on or feeds.',
+      hash: '',
+      bands: [['ppl', 'people and field'], ['edge', 'edge and hosting'], ['auth', 'auth and admin'], ['app', 'application'], ['ml', 'ml services'], ['store', 'storage and data'], ['ops', 'ops']],
+      fix: { log: 0.06, md: 0.08, pg: 0.32, gcs: 0.6, dbx: 0.86 },
+      nodes: [
+        ['cams', 'Camera traps', 'ppl', 0, 'Motion-triggered trail cameras at fixed locations across the Bay Area.'],
+        ['people', 'Staff, researchers and volunteers', 'ppl', 0, 'Anyone with an account to log in to wildepod.org.'],
+        ['dns', 'wildepod.org', 'edge', 0, 'Single entry point.'],
+        ['gae', 'Google App Engine', 'edge', 0, 'Runs the Django web app.'],
+        ['gmap', 'Google Maps', 'edge', 0, 'Map tiles for the Explore page, which pins every camera station.'],
+        ['allauth', 'django-allauth', 'auth', 0, 'User accounts, sign-up and login on top of Django’s built-in auth.'],
+        ['admin', 'Django admin (Jazzmin)', 'auth', 0, 'Built-in admin with the Jazzmin skin. Handles basic CRUD for inventory, camera traps and users.'],
+        ['django', 'Django app', 'app', 0, 'The central glue. Handles inventory, camera trap and user management, the upload form, image browsing and annotation, and calls out to the ML services.'],
+        ['anno', 'Annotorious (human review)', 'app', 0, 'A free JavaScript library that runs in the user’s browser on the Classify page. Django serves the page with the image and MegaDetector’s boxes; Annotorious draws them, the user fixes or adds boxes, and the page sends the result back to Django.'],
+        ['md', 'MegaDetector', 'ml', 1, 'Microsoft’s open-source detector. Finds animals, people and vehicles and returns bounding boxes with confidence scores. It does not name species.'],
+        ['sn', 'SpeciesNet', 'ml', 1, 'Google’s species classifier, built to work on MegaDetector’s output. Covers about 2,000 species. Named in the 2026 listing as a model to integrate.'],
+        ['pg', 'PostgreSQL (Cloud SQL)', 'store', 0, 'The system of record: cameras, deployments, users, image metadata, detections and annotations.'],
+        ['gcs', 'Cloud Storage', 'store', 0, 'Compressed copies of images for display, written through django-storages.'],
+        ['dbx', 'Dropbox', 'store', 0, 'Stores the original images (about 5MB each). Users upload through a File Request link that Django hands out after the upload form. Dropbox content hashes identify each image uniquely.'],
+        ['log', 'Cloud Logging', 'ops', 0, 'Monitoring and logs for the GCP services.'],
+        ['proxy', 'Cloud SQL proxy', 'ops', 0, 'Lets developers reach the Cloud SQL database from a laptop for local development.'],
+      ],
+      edges: [['cams', 'people'], ['people', 'dns'], ['people', 'dbx'], ['dns', 'gae'], ['gae', 'django'], ['django', 'admin'], ['django', 'allauth'],
+        ['django', 'dbx'], ['django', 'gcs'], ['django', 'pg'], ['django', 'anno'], ['django', 'md'], ['django', 'sn'], ['django', 'log'], ['django', 'gmap'],
+        ['allauth', 'pg'], ['admin', 'pg'], ['proxy', 'pg']],
+    },
+    flow: {
+      title: 'WildePod: the life of one image',
+      lede: 'Follow one photo from the moment a camera trap fires to the research it feeds. Each band is a stage, and arrows show what happens next.',
+      hash: 'image-lifecycle',
+      bands: [['f1', '1. field'], ['f2', '2. intake'], ['f3', '3. detection'], ['f4', '4. human review'], ['f5', '5. use']],
+      fix: {},
+      nodes: [
+        ['s1', 'Camera trap fires', 'f1', 0, 'Motion triggers a photo with a timestamp.'],
+        ['s2', 'Card collected', 'f1', 0, 'Memory cards are swapped at regular intervals.'],
+        ['s3', 'Upload form', 'f2', 0, 'Camera station, the volunteer who retrieved the card, date and time retrieved, last action, comments.'],
+        ['s4', 'Dropbox File Request', 'f2', 0, 'The batch lands in Dropbox as originals.'],
+        ['s5', 'Metadata read', 'f2', 0, 'Django reads metadata and content hashes; display copies go to Cloud Storage.'],
+        ['s6', 'MegaDetector run', 'f3', 1, 'A large batch triggers the Cloud Function.'],
+        ['s7', 'Boxes stored', 'f3', 0, 'Boxes and confidences saved against each image. Empty frames can be skipped.'],
+        ['s8', 'SpeciesNet guess', 'f3', 1, 'A species suggestion for each detection.'],
+        ['s9', 'Annotorious (human review)', 'f4', 0, 'On the Classify page, a volunteer fixes or adds boxes, picks or confirms the species, then saves. They can also skip the image or flag it as social-media worthy.'],
+        ['s11', 'Research and land planning', 'f5', 0, 'The confirmed sightings themselves (which species, where, when) are the data Felidae collects and uses for research and land planning.'],
+        ['s12', 'Better classifier', 'f5', 0, 'Planned: use human labels to train or tune the species model.'],
+      ],
+      edges: [['s1', 's2'], ['s2', 's3'], ['s3', 's4'], ['s4', 's5'], ['s5', 's6'], ['s6', 's7'], ['s7', 's8'], ['s8', 's9'], ['s7', 's9'], ['s9', 's11'], ['s9', 's12'], ['s12', 's8']],
+    },
+  };
+
+  // ---- Rendering ----------------------------------------------------------
+  const NS = 'http://www.w3.org/2000/svg';
+  const svg = document.getElementById('g');
+  const stage = document.getElementById('stage');
+  const side = document.getElementById('side');
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const measure = document.createElement('canvas').getContext('2d');
+  let view = 'main', sel = null, geo = null;
+
+  // Split a label into lines that fit maxW pixels
+  function wrap(label, font, maxW) {
+    measure.font = font;
+    const words = label.split(' '), lines = [];
+    let line = '';
+    for (const w of words) {
+      const t = line ? line + ' ' + w : w;
+      if (line && measure.measureText(t).width > maxW) { lines.push(line); line = w; } else line = t;
+    }
+    lines.push(line);
+    return lines;
+  }
+
+  function layout() {
+    const v = VIEWS[view];
+    const W = Math.max(300, stage.clientWidth);
+    const narrow = W < 640;
+    const fs = narrow ? 12.5 : 13.5, lh = fs + 4;
+    const font = `500 ${fs}px "IBM Plex Sans", Poppins, sans-serif`;
+    const LW = narrow ? 10 : 160;          // left column for band names on wide screens
+    const top = narrow ? 26 : 0;           // band name sits above the nodes on narrow screens
+    const span = W - LW - (narrow ? 10 : 24);
+    const pos = {}, bands = [];
+    let y = 0;
+    for (const [bid, bname] of v.bands) {
+      const ns = v.nodes.filter(n => n[2] === bid);
+      const slot = span / ns.length;
+      const maxW = Math.min(narrow ? slot - 12 : 230, 260);
+      let tallest = 0;
+      const items = ns.map((n, i) => {
+        const lines = wrap(n[1], font, maxW - 22);
+        measure.font = font;
+        const w = Math.min(maxW, Math.max(...lines.map(l => measure.measureText(l).width)) + 24);
+        const h = lines.length * lh + 14;
+        tallest = Math.max(tallest, h);
+        const f = !narrow && v.fix[n[0]] != null ? v.fix[n[0]] : (i + 0.5) / ns.length;
+        return { n, lines, w, h, x: LW + span * f };
+      });
+      const bh = top + tallest + (narrow ? 40 : 58);
+      for (const it of items) pos[it.n[0]] = { ...it, y: y + top + (bh - top) / 2 };
+      bands.push({ name: bname, y, h: bh });
+      y += bh;
+    }
+    return { W, H: y, narrow, fs, lh, LW, pos, bands };
+  }
+
+  function path(a, b) {
+    const dy = b.y - a.y;
+    if (Math.abs(dy) < 4) {                // same band: arc over the top
+      const s = b.x > a.x ? 1 : -1, x1 = a.x + s * a.w / 2, x2 = b.x - s * (b.w / 2 + 1), lift = Math.min(40, (a.h + b.h) / 2 + 14);
+      if ((x2 - x1) * s < 90) return `M${x1},${a.y} L${x2},${b.y}`;   // neighbours: a short straight arrow
+      return `M${x1},${a.y} C${x1 + s * 30},${a.y - lift} ${x2 - s * 30},${b.y - lift} ${x2},${b.y}`;
+    }
+    const s = dy > 0 ? 1 : -1, y1 = a.y + s * a.h / 2, y2 = b.y - s * (b.h / 2 + 1), m = (y1 + y2) / 2;
+    return `M${a.x},${y1} C${a.x},${m} ${b.x},${m} ${b.x},${y2}`;
+  }
+
+  function draw() {
+    const v = VIEWS[view];
+    geo = layout();
+    const { W, H, narrow, fs, lh, LW, pos, bands } = geo;
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    svg.setAttribute('height', H);
+    const nb = new Set();
+    if (sel) for (const [a, b] of v.edges) { if (a === sel) nb.add(b); if (b === sel) nb.add(a); }
+
+    let h = `<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="context-stroke"/></marker>
+      <marker id="ar0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#4a4a4a"/></marker>
+      <marker id="ar1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#4dd0b1"/></marker></defs>`;
+    bands.forEach((b, i) => { h += `<rect class="${i % 2 ? 'band-b' : 'band-a'}" x="0" y="${b.y}" width="${W}" height="${b.h}"/>`; });
+    // Draw highlighted edges last so they sit on top
+    const edges = v.edges.map(([a, b]) => ({ a, b, hi: sel && (a === sel || b === sel) })).sort((p, q) => p.hi - q.hi);
+    for (const e of edges) {
+      const pa = pos[e.a], pb = pos[e.b];
+      h += `<g class="e${e.hi ? ' hi' : ''}${sel && !e.hi ? ' dim' : ''}"><path d="${path(pa, pb)}" marker-end="url(#${e.hi ? 'ar1' : 'ar0'})"/></g>`;
+    }
+    // Band names go on top of the arrows, on a strip of their band's colour
+    measure.font = '500 11px "Roboto Mono", monospace';
+    bands.forEach((b, i) => {
+      const label = '// ' + b.name, tw = measure.measureText(label).width;
+      const lx = narrow ? 12 : 18, ly = narrow ? b.y + 18 : b.y + b.h / 2 + 4;
+      h += `<rect class="${i % 2 ? 'band-b' : 'band-a'}" x="${lx - 6}" y="${ly - 13}" width="${tw + 12}" height="19" rx="4"/>`;
+      h += `<text class="lname" x="${lx}" y="${ly}">${esc(label)}</text>`;
+    });
+    for (const [id, p] of Object.entries(pos)) {
+      const n = p.n;
+      const cls = ['n'];
+      if (n[3]) cls.push('ml');
+      if (sel === id) cls.push('on'); else if (nb.has(id)) cls.push('nb'); else if (sel) cls.push('dim');
+      const ty = -((p.lines.length - 1) * lh) / 2 + fs * 0.36;
+      h += `<g class="${cls.join(' ')}" data-id="${esc(id)}" transform="translate(${p.x},${p.y})" tabindex="0" role="button" aria-label="${esc(n[1])}">
+        <rect x="${-p.w / 2}" y="${-p.h / 2}" width="${p.w}" height="${p.h}" rx="9"/>
+        <text text-anchor="middle" font-size="${fs}">${p.lines.map((l, i) => `<tspan x="0" y="${ty + i * lh}">${esc(l)}</tspan>`).join('')}</text></g>`;
+    }
+    svg.innerHTML = h;
+    panel();
+  }
+
+  function panel() {
+    const v = VIEWS[view];
+    const nm = Object.fromEntries(v.nodes.map(n => [n[0], n]));
+    const open = !!(sel && nm[sel]);
+    side.classList.toggle('open', open);
+    document.body.classList.toggle('sheet-open', open);
+    if (!open) { side.innerHTML = '<p class="empty">// select a node to see its details here</p>'; return; }
+    const n = nm[sel];
+    const out = v.edges.filter(e => e[0] === sel).map(e => e[1]);
+    const inn = v.edges.filter(e => e[1] === sel).map(e => e[0]);
+    const list = ids => ids.length ? `<ul>${ids.map(id => `<li><button type="button" data-pick="${esc(id)}">${esc(nm[id][1])}</button></li>`).join('')}</ul>` : '<p class="none">None in this view.</p>';
+    side.innerHTML = `<button type="button" class="close" aria-label="Close details">&#x2715;</button>
+      <h2>${esc(n[1])}</h2>${n[3] ? '<span class="kind">ML model</span>' : ''}
+      <p class="desc">${esc(n[4])}</p>
+      <h3>// depends on / feeds</h3>${list(out)}
+      <h3>// used by / fed from</h3>${list(inn)}`;
+  }
+
+  function select(id) {
+    sel = id; draw();
+    // On phones the details sheet covers the lower half: keep the tapped node visible above it
+    if (id && matchMedia('(max-width: 860px)').matches) {
+      const el = svg.querySelector(`.n[data-id="${id}"]`);
+      if (el) {
+        const r = el.getBoundingClientRect(), room = innerHeight * 0.46;
+        if (r.bottom > room || r.top < 0) scrollBy({ top: r.top - room / 2, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      }
+    }
+  }
+
+  function setView(k, fromHash) {
+    if (!VIEWS[k]) k = 'main';
+    view = k; sel = null;
+    const v = VIEWS[k];
+    document.getElementById('title').textContent = v.title;
+    document.getElementById('lede').textContent = v.lede;
+    for (const b of document.querySelectorAll('[data-view]')) b.setAttribute('aria-selected', String(b.dataset.view === k));
+    if (!fromHash) {
+      try { history.replaceState(null, '', v.hash ? '#' + v.hash : location.pathname + location.search); } catch (e) { location.hash = v.hash; }
+    }
+    draw();
+  }
+
+  // ---- Events -------------------------------------------------------------
+  svg.addEventListener('click', ev => {
+    const t = ev.target.closest('.n');
+    if (t) select(sel === t.dataset.id ? null : t.dataset.id);
+    else if (sel) select(null);
+  });
+  svg.addEventListener('keydown', ev => {
+    const t = ev.target.closest('.n');
+    if (t && (ev.key === 'Enter' || ev.key === ' ')) {
+      ev.preventDefault();
+      const id = t.dataset.id;
+      select(id);
+      svg.querySelector(`.n[data-id="${id}"]`)?.focus();
+    }
+  });
+  side.addEventListener('click', ev => {
+    const pick = ev.target.closest('[data-pick]');
+    if (pick) select(pick.dataset.pick);
+    if (ev.target.closest('.close')) select(null);
+  });
+  document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && sel) select(null); });
+  document.querySelector('.tabs').addEventListener('click', ev => {
+    const b = ev.target.closest('[data-view]');
+    if (b) setView(b.dataset.view);
+  });
+  const fromHash = () => setView(location.hash === '#image-lifecycle' ? 'flow' : 'main', true);
+  window.addEventListener('hashchange', fromHash);
+
+  // Redraw when the width changes (rotating a phone, resizing a window)
+  let lastW = 0;
+  const ro = new ResizeObserver(() => { const w = stage.clientWidth; if (Math.abs(w - lastW) > 1) { lastW = w; draw(); } });
+  ro.observe(stage);
+  // Redraw once the web fonts arrive, since label widths depend on them
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
+
+  fromHash();
+}
+</script>
+</body>
+</html>
