@@ -54,15 +54,17 @@
 <body>
 
   <style>
-    header { padding: clamp(22px, 4vw, 44px) 0 18px; }
-    .home { font-family: var(--font-mono); font-size: 0.8rem; color: var(--muted); text-decoration: none; letter-spacing: 0.04em; }
-    .home:hover, .home:focus-visible { color: var(--accent); }
-    .tag { display: block; margin-top: 22px; font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent); letter-spacing: 0.05em; }
-    h1 { font-family: var(--font-main); font-weight: 600; font-size: clamp(1.7rem, 4.2vw, 2.7rem); line-height: 1.12; margin-top: 6px; text-wrap: balance; }
+    header.wrap { padding-top: clamp(20px, 3.5vw, 40px); padding-bottom: 18px; }
+    /* Same look as the main site's .nav-btn buttons */
+    .home { display: inline-flex; align-items: center; gap: 0.6rem; min-height: 44px; padding: 0.55rem 1.15rem; font-family: var(--font-mono); font-size: 0.82rem; letter-spacing: 0.08em; color: var(--text); text-decoration: none; border: 1px solid var(--muted); transition: color 0.2s, border-color 0.2s; }
+    .home span { color: var(--accent); font-size: 1rem; line-height: 1; }
+    .home:hover, .home:focus-visible { color: var(--accent); border-color: var(--accent); outline: none; }
+    h1 { font-family: var(--font-main); font-weight: 600; font-size: clamp(1.7rem, 4.2vw, 2.7rem); line-height: 1.12; margin-top: 24px; text-wrap: balance; }
     .lede { margin-top: 12px; max-width: 62ch; font-size: clamp(1rem, 1.6vw, 1.08rem); color: var(--body); }
     .src { margin-top: 8px; font-size: 0.86rem; color: var(--muted); }
 
-    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; padding-bottom: 18px; }
+    .controls.wrap { padding-bottom: 18px; }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
     .tabs { display: inline-flex; gap: 4px; padding: 4px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
     .tabs button { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; padding: 9px 16px; min-height: 48px; border: 0; border-radius: 10px; background: none; cursor: pointer; text-align: left; }
     .tabs b { font-family: var(--font-main); font-weight: 600; font-size: 0.95rem; }
@@ -74,8 +76,7 @@
     @media (max-width: 520px) { .tabs { display: flex; width: 100%; } .tabs button { flex: 1; } }
   </style>
   <header class="wrap">
-    <a class="home" href="/">&larr; mainproject.dev</a>
-    <span class="tag">// project research</span>
+    <a class="home" href="/"><span aria-hidden="true">&larr;</span> back to mainproject.dev</a>
     <h1 id="title">WildePod, as a runtime dependency graph</h1>
     <p class="lede" id="lede">Each band is one layer of the system, from people at the top down to storage and ops. Arrows point from the thing that acts to the thing it depends on or feeds.</p>
     <p class="src">Inferred from the 2022 build write-up and the 2026 volunteer listing.</p>
@@ -133,7 +134,8 @@
   </div>
 
   <style>
-    footer { padding: 22px 0 48px; font-size: 0.85rem; color: var(--muted); }
+    footer.wrap { padding-top: 22px; padding-bottom: 48px; }
+    footer { font-size: 0.85rem; color: var(--muted); }
     footer p + p { margin-top: 8px; }
     footer a { color: var(--body); text-underline-offset: 3px; }
   </style>
