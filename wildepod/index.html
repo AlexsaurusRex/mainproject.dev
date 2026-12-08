@@ -46,7 +46,9 @@
     button { font: inherit; color: inherit; }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
 
-    .wrap { max-width: 1320px; margin: 0 auto; padding: 0 clamp(16px, 3vw, 40px); }
+    /* Text lines up with the graph's band names: 18px from the left on wide screens, 16px on phones */
+    .wrap { padding: 0 16px; }
+    @media (min-width: 861px) { .wrap { padding: 0 18px; } }
   </style>
 </head>
 <body>
